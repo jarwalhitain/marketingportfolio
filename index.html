@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HITAIN — SEO &amp; Digital Marketing Portfolio</title>
+  <meta name="description" content="Editorial portfolio of Hitain, Digital Marketing &amp; SEO Executive in New Delhi. Featuring work on badavakeel.com, vpnblade.net, jaibros.com, maxxronoils.in, and satyawatifoods.com (Wello Retail)." />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    html, body {
+      background-color: var(--background);
+      color: var(--foreground);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .serif-accent {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .display-mega {
+      letter-spacing: -0.045em;
+      line-height: 0.94;
+    }
+
+    .heading-tight {
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+    }
+
+    .rule {
+      border-color: var(--border);
+    }
+
+    .rule-soft {
+      border-color: var(--card-border);
+    }
+
+    .inverted-band {
+      background-color: var(--foreground);
+      color: var(--background);
+    }
+
+    .inverted-muted {
+      color: color-mix(in srgb, var(--background) 68%, transparent);
+    }
+
+    .inverted-rule {
+      border-color: color-mix(in srgb, var(--background) 18%, transparent);
+    }
+
+    .ghost-tint {
+      background-color: color-mix(in srgb, var(--foreground) 4%, transparent);
+    }
+
+    .accent-fill {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    /* Smooth infinite marquee */
+    @keyframes marquee-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 28s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+
+    /* Interactive work row */
+    .work-row {
+      transition: background-color 220ms ease;
+    }
+    .work-row:hover {
+      background-color: color-mix(in srgb, var(--foreground) 3.5%, transparent);
+    }
+    .work-row[aria-expanded="true"] {
+      background-color: color-mix(in srgb, var(--foreground) 4.5%, transparent);
+    }
+    .work-arrow {
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .work-row[aria-expanded="true"] .work-arrow {
+      transform: rotate(90deg);
+    }
+    .work-expand {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .work-expand.is-open {
+      grid-template-rows: 1fr;
+    }
+    .work-expand-inner {
+      overflow: hidden;
+    }
+
+    /* Filter chips */
+    .chip-btn {
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .chip-btn[aria-pressed="true"] {
+      background-color: var(--foreground);
+      color: var(--background);
+      border-color: var(--foreground);
+    }
+    .chip-btn[aria-pressed="false"]:hover {
+      border-color: var(--foreground);
+      color: var(--foreground);
+    }
+
+    /* Showcase switcher */
+    .site-tab {
+      transition: all 180ms ease;
+    }
+    .site-tab[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+
+    /* SVG Ring gauges */
+    .gauge-progress {
+      transition: stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Toast */
+    .toast {
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .focus-ring:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Highlight matched tools during search */
+    .tool-tag {
+      transition: opacity 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+    .tool-tag.is-dimmed {
+      opacity: 0.25;
+    }
+    .tool-tag.is-match {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+
+    @media print {
+      .no-print, .marquee-wrap, #toast, #mobile-drawer { display: none !important; }
+      body { background: #fff !important; color: #111 !important; }
+      .inverted-band { background: #111 !important; color: #fff !important; }
+      .work-expand { grid-template-rows: 1fr !important; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased">
+
+  <!-- Micro Top Info Strip -->
+  <div class="inverted-band text-xs">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-9 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 font-mono tracking-wider uppercase truncate">
+        <span>New Delhi, India</span>
+        <span class="inverted-muted">/</span>
+        <span class="hidden sm:inline">Mangolpuri, Delhi - 83</span>
+        <span class="sm:hidden">SEO &amp; Growth</span>
+      </div>
+      <div class="flex items-center gap-4 shrink-0 font-mono">
+        <a href="mailto:jarwalhitain@gmail.com" class="hover:underline underline-offset-4">jarwalhitain@gmail.com</a>
+        <span class="hidden md:inline inverted-muted">|</span>
+        <span class="hidden md:inline">EN / HI</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editorial Navigation Masthead -->
+  <header class="sticky top-0 z-40 bg-[var(--background)]/92 backdrop-blur-md border-b rule">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="focus-ring flex items-baseline gap-2 group">
+        <span class="text-xl font-black tracking-tighter text-[var(--foreground)]">HITAIN</span>
+        <span class="text-xs font-mono text-[var(--muted-foreground)] hidden sm:inline">DIGITAL MARKETING®</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-7 text-xs font-mono uppercase tracking-wider">
+        <a href="#work" class="focus-ring text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"><span class="opacity-50 mr-1">01</span>Work</a>
+        <a href="#impact" class="focus-ring text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"><span class="opacity-50 mr-1">02</span>Impact</a>
+        <a href="#path" class="focus-ring text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"><span class="opacity-50 mr-1">03</span>Experience</a>
+        <a href="#stack" class="focus-ring text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"><span class="opacity-50 mr-1">04</span>Stack</a>
+        <a href="#contact" class="focus-ring text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"><span class="opacity-50 mr-1">05</span>Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="print-btn" type="button" class="no-print focus-ring hidden sm:inline-flex items-center px-3 py-1.5 text-xs font-mono uppercase tracking-wider border rule hover:border-[var(--foreground)] transition-colors cursor-pointer">
+          PDF
+        </button>
+        <a href="#contact" class="focus-ring inline-flex items-center px-4 py-1.5 text-xs font-mono font-semibold uppercase tracking-wider accent-fill hover:opacity-90 transition-opacity">
+          Hire / Connect
+        </a>
+        <button id="mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer" class="no-print md:hidden focus-ring p-2 border rule cursor-pointer">
+          <svg id="nav-open" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+          <svg id="nav-close" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="5" y1="5" x2="19" y2="19"></line>
+            <line x1="5" y1="19" x2="19" y2="5"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="hidden md:hidden border-t rule bg-[var(--card)]">
+      <nav aria-label="Mobile" class="px-5 py-5 flex flex-col gap-3 text-sm font-mono uppercase tracking-wider">
+        <a href="#work" class="m-link py-1.5 border-b rule-soft"><span class="text-[var(--muted-foreground)] mr-2">01</span>Work</a>
+        <a href="#impact" class="m-link py-1.5 border-b rule-soft"><span class="text-[var(--muted-foreground)] mr-2">02</span>Impact</a>
+        <a href="#path" class="m-link py-1.5 border-b rule-soft"><span class="text-[var(--muted-foreground)] mr-2">03</span>Experience</a>
+        <a href="#stack" class="m-link py-1.5 border-b rule-soft"><span class="text-[var(--muted-foreground)] mr-2">04</span>Stack</a>
+        <a href="#contact" class="m-link py-1.5"><span class="text-[var(--muted-foreground)] mr-2">05</span>Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Asymmetric Magazine Hero -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-12 pb-16 sm:pt-16 sm:pb-24">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Left Mega Headline Column -->
+        <div class="lg:col-span-7 space-y-8">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono uppercase tracking-widest text-[var(--muted-foreground)]">
+            <span>Issue 01</span>
+            <span>—</span>
+            <span>SEO &amp; Performance Marketing</span>
+          </div>
+
+          <h1 class="display-mega text-5xl sm:text-7xl xl:text-8xl font-black text-[var(--foreground)]">
+            Search.<br />
+            <span class="serif-accent font-normal tracking-normal">Visibility.</span><br />
+            Growth.
+          </h1>
+
+          <p class="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed max-w-xl border-l-2 border-[var(--primary)] pl-5">
+            I&rsquo;m <strong class="text-[var(--foreground)] font-semibold">Hitain</strong>, a Digital Marketing Executive turning technical SEO, WordPress &amp; Shopify storefronts, and data-driven campaigns into measurable traffic and leads.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#work" class="focus-ring inline-flex items-center gap-2.5 px-6 py-3 text-xs font-mono font-semibold uppercase tracking-wider inverted-band hover:opacity-90 transition-opacity">
+              Browse Portfolio
+              <span aria-hidden="true">&darr;</span>
+            </a>
+            <a href="https://linkedin.com/in/hitain-jarwal" target="_blank" rel="noopener noreferrer" class="focus-ring inline-flex items-center gap-2 px-6 py-3 text-xs font-mono font-semibold uppercase tracking-wider border rule hover:border-[var(--foreground)] transition-colors">
+              LinkedIn
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Interactive Site Preview Panel -->
+        <div class="lg:col-span-5 lg:mt-4">
+          <div class="border rule bg-[var(--card)]">
+            <!-- Window Top Bar -->
+            <div class="px-4 py-3 border-b rule flex items-center justify-between gap-3 ghost-tint">
+              <span class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Live Site Spotlight</span>
+              <div class="flex items-center gap-1.5" aria-hidden="true">
+                <span class="w-2.5 h-2.5 rounded-full border rule"></span>
+                <span class="w-2.5 h-2.5 rounded-full border rule"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[var(--primary)]"></span>
+              </div>
+            </div>
+
+            <!-- Site Switcher Tabs -->
+            <div id="spotlight-tabs" class="flex items-center border-b rule overflow-x-auto no-scrollbar" role="tablist" aria-label="Featured sites preview">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Dynamic Spotlight Body -->
+            <div id="spotlight-body" class="p-6 sm:p-7 space-y-6" role="tabpanel">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <p class="mt-3 text-xs font-mono text-[var(--muted-foreground)] flex items-center justify-between gap-2">
+            <span>Current role: Wello Retail Pvt. Ltd.</span>
+            <span>+91 8920318965</span>
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Full-Width Marquee Strip -->
+    <div class="marquee-wrap border-y rule py-3.5 overflow-hidden ghost-tint select-none" aria-hidden="true">
+      <div class="marquee-track text-xs font-mono uppercase tracking-[0.22em] text-[var(--foreground)]">
+        <span class="px-6">badavakeel.com</span><span class="text-[var(--primary)]">&#10022;</span>
+        <span class="px-6">vpnblade.net</span><span class="text-[var(--primary)]">&#10022;</span>
+        <span class="px-6">Jaibros.com</span><span class="text-[var(--primary)]">&#10022;</span>
+        <span class="px-6">maxxronoils.in</span><span class="text-[var(--primary)]">&#10022;</span>
+        <span class="px-6">satyawatifoods.com</span><span class="text-[var(--primary)]">&#10022;</span>
+        <span class="px-6">Wello Retail</span><span class="text-[var(--primary)]">&#10022;</span>
+        <span class="px-6">Technical SEO</span><span class="text-[var(--primary)]">&#10022;</span>
+        <span class="px-6">WordPress &amp; Shopify</span><span class="text-[var(--primary)]">&#10022;</span>
+        <span class="px-6">Google &amp; Meta Ads</span><span class="text-[var(--primary)]">&#10022;</span>
+        <span class="px-6">GA4 &amp; GTM</span><span class="text-[var(--primary)]">&#10022;</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="px-6">badavakeel.com</span><span class="text-[var(--primary)]">&#10022;</span>
+        <span class="px-6">vpnblade.net</span><span class="text-[var(--primary)]">&#10022;</span>
+        <span class="px-6">Jaibros.com</span><span class="text-[var(--primary)]">&#10022;</span>
+        <span class="px-6">maxxronoils.in</span><span class="text-[var(--primary)]">&#10022;</span>
+        <span class="px-6">satyawatifoods.com</span><span class="text-[var(--primary)]">&#10022;</span>
+        <span class="px-6">Wello Retail</span><span class="text-[var(--primary)]">&#10022;</span>
+        <span class="px-6">Technical SEO</span><span class="text-[var(--primary)]">&#10022;</span>
+        <span class="px-6">WordPress &amp; Shopify</span><span class="text-[var(--primary)]">&#10022;</span>
+        <span class="px-6">Google &amp; Meta Ads</span><span class="text-[var(--primary)]">&#10022;</span>
+        <span class="px-6">GA4 &amp; GTM</span><span class="text-[var(--primary)]">&#10022;</span>
+      </div>
+    </div>
+
+    <!-- 01 / Numbered Interactive Work Index -->
+    <section id="work" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b-2 border-[var(--foreground)]">
+        <div class="space-y-3">
+          <p class="text-xs font-mono uppercase tracking-[0.2em] text-[var(--muted-foreground)]">01 / Selected Index</p>
+          <h2 class="heading-tight text-3xl sm:text-5xl font-black text-[var(--foreground)]">
+            Work &amp; <span class="serif-accent font-normal">Websites</span>
+          </h2>
+        </div>
+
+        <div id="work-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="group" aria-label="Filter projects">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div id="work-index" class="divide-y divide-[var(--border)] border-b rule">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- 02 / Inverted High-Contrast Impact Band with SVG Radial Gauges -->
+    <section id="impact" class="inverted-band py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b inverted-rule">
+          <div class="space-y-3">
+            <p class="text-xs font-mono uppercase tracking-[0.2em] inverted-muted">02 / Verified Outcomes</p>
+            <h2 class="heading-tight text-3xl sm:text-5xl font-black">
+              Numbers that <span class="serif-accent font-normal">move</span> rankings
+            </h2>
+          </div>
+          <p class="text-sm inverted-muted max-w-md leading-relaxed">
+            Quantified SEO performance outcomes recorded during 2024–2025 at Hover Business Pvt. Ltd.
+          </p>
+        </div>
+
+        <div id="gauges-grid" class="grid md:grid-cols-3 gap-10 md:gap-8 pt-12">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Swiss Career Ledger -->
+    <section id="path" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-24 border-b rule">
+      <div class="pb-8 border-b-2 border-[var(--foreground)] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-3">
+          <p class="text-xs font-mono uppercase tracking-[0.2em] text-[var(--muted-foreground)]">03 / Career Ledger</p>
+          <h2 class="heading-tight text-3xl sm:text-5xl font-black text-[var(--foreground)]">
+            Experience &amp; <span class="serif-accent font-normal">Training</span>
+          </h2>
+        </div>
+        <span class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">2022 — Present</span>
+      </div>
+
+      <div class="divide-y divide-[var(--border)] border-b rule">
+        <!-- Row 1: Wello Retail -->
+        <article class="grid md:grid-cols-12 gap-6 py-9 items-start">
+          <div class="md:col-span-3 flex md:flex-col justify-between gap-1">
+            <span class="text-2xl sm:text-3xl font-black font-mono tracking-tight text-[var(--foreground)]">NOW</span>
+            <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)] font-semibold">Current Role</span>
+            <a href="https://satyawatifoods.com/" target="_blank" rel="noopener noreferrer" class="focus-ring text-xs font-mono text-[var(--link)] hover:underline underline-offset-4">satyawatifoods.com &#8599;</a>
+          </div>
+          <div class="md:col-span-9 space-y-3">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-xl sm:text-2xl font-bold text-[var(--foreground)]">Wello Retail Pvt. Ltd.</h3>
+              <span class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Digital Marketing Executive</span>
+            </div>
+            <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed max-w-3xl">
+              Leading full-cycle digital growth across website development, SEO, Google Ads, Meta Ads, WhatsApp marketing, social media management, content creation, graphic design, and video editing — driving online visibility and quality leads.
+            </p>
+            <div class="flex flex-wrap gap-x-4 gap-y-1.5 pt-2 text-xs font-mono text-[var(--foreground)]">
+              <span>+ Website Dev</span>
+              <span>+ SEO</span>
+              <span>+ Google &amp; Meta Ads</span>
+              <span>+ WhatsApp Marketing</span>
+              <span>+ Creative &amp; Video</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 2: Deep Oil -->
+        <article class="grid md:grid-cols-12 gap-6 py-9 items-start">
+          <div class="md:col-span-3 flex md:flex-col justify-between gap-1">
+            <span class="text-2xl sm:text-3xl font-black font-mono tracking-tight text-[var(--foreground)]">2026</span>
+            <a href="https://maxxronoils.in/" target="_blank" rel="noopener noreferrer" class="focus-ring text-xs font-mono text-[var(--link)] hover:underline underline-offset-4">maxxronoils.in &#8599;</a>
+          </div>
+          <div class="md:col-span-9 space-y-3">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-xl sm:text-2xl font-bold text-[var(--foreground)]">Deep Oil Corporation Ltd.</h3>
+              <span class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Digital Marketing Executive (SEO Optimizer)</span>
+            </div>
+            <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed max-w-3xl">
+              Enhanced search rankings through targeted keyword optimization, executed SEO, WhatsApp marketing, and social media campaigns, and streamlined lead handling and customer engagement using TeleCRM.
+            </p>
+          </div>
+        </article>
+
+        <!-- Row 3: Hover Business -->
+        <article class="grid md:grid-cols-12 gap-6 py-9 items-start">
+          <div class="md:col-span-3 flex md:flex-col justify-between gap-1">
+            <span class="text-2xl sm:text-3xl font-black font-mono tracking-tight text-[var(--foreground)]">24–25</span>
+            <a href="https://hoverbusinessservices.com/" target="_blank" rel="noopener noreferrer" class="focus-ring text-xs font-mono text-[var(--link)] hover:underline underline-offset-4">hoverbusinessservices.com &#8599;</a>
+          </div>
+          <div class="md:col-span-9 space-y-3">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-xl sm:text-2xl font-bold text-[var(--foreground)]">Hover Business Pvt. Ltd.</h3>
+              <span class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Digital Marketing Executive (SEO Optimizer)</span>
+            </div>
+            <ul class="space-y-2 text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed max-w-3xl">
+              <li><strong class="text-[var(--foreground)] font-semibold">+70% organic traffic</strong> via keyword optimization for &ldquo;CNC Machine Tools&rdquo; and &ldquo;CNC Tools.&rdquo;</li>
+              <li><strong class="text-[var(--foreground)] font-semibold">+80% search rankings</strong> on Jaibros.com through website structure, meta tag, and content improvements.</li>
+              <li><strong class="text-[var(--foreground)] font-semibold">+15% lead generation</strong> through strategic backlink building and domain authority growth.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Row 4: Internship & Education -->
+        <article class="grid md:grid-cols-12 gap-6 py-9 items-start ghost-tint -mx-5 sm:-mx-8 px-5 sm:px-8">
+          <div class="md:col-span-3">
+            <span class="text-xs font-mono uppercase tracking-[0.2em] text-[var(--muted-foreground)]">Credentials</span>
+          </div>
+          <div class="md:col-span-9 grid sm:grid-cols-2 gap-8">
+            <div class="space-y-1">
+              <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)] font-semibold">Internship / Certificate</span>
+              <h3 class="text-lg font-bold text-[var(--foreground)]">One Link Web Services Pvt. Ltd.</h3>
+              <p class="text-sm text-[var(--muted-foreground)]">5-Month Digital Marketing Internship</p>
+            </div>
+            <div class="space-y-1">
+              <span class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">2022 – 2023</span>
+              <h3 class="text-lg font-bold text-[var(--foreground)]">12th — CBSE / NIOS Board</h3>
+              <p class="text-sm text-[var(--muted-foreground)]">Delhi CBSE Board · Languages: English, Hindi</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 / Searchable Toolkit Directory -->
+    <section id="stack" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-24 border-b rule">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b-2 border-[var(--foreground)]">
+        <div class="space-y-3">
+          <p class="text-xs font-mono uppercase tracking-[0.2em] text-[var(--muted-foreground)]">04 / Toolkit Directory</p>
+          <h2 class="heading-tight text-3xl sm:text-5xl font-black text-[var(--foreground)]">
+            Skills &amp; <span class="serif-accent font-normal">Software</span>
+          </h2>
+        </div>
+
+        <div class="w-full md:w-72">
+          <label for="tool-search" class="sr-only">Filter tools and skills</label>
+          <div class="relative">
+            <input id="tool-search" type="search" placeholder="Search tool (e.g. Shopify, Ahrefs, GA4)..."
+              class="focus-ring w-full px-3.5 py-2.5 pr-9 text-xs font-mono bg-[var(--card)] border rule text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
+            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] pointer-events-none">&#8981;</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="stack-rows" class="divide-y divide-[var(--border)] border-b rule">
+        <!-- Populated by JS -->
+      </div>
+      <p id="tool-search-status" class="mt-3 text-xs font-mono text-[var(--muted-foreground)]" aria-live="polite"></p>
+    </section>
+
+    <!-- 05 / Bold Closing Contact Poster -->
+    <section id="contact" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+      <div class="space-y-10">
+        <div class="space-y-4">
+          <p class="text-xs font-mono uppercase tracking-[0.2em] text-[var(--muted-foreground)]">05 / Get In Touch</p>
+          <h2 class="display-mega text-4xl sm:text-6xl lg:text-7xl font-black text-[var(--foreground)]">
+            Let&rsquo;s rank <span class="serif-accent font-normal">higher</span> together.
+          </h2>
+        </div>
+
+        <!-- Giant Clickable Email + Quick Actions -->
+        <div class="py-8 border-y-2 border-[var(--foreground)] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <a href="mailto:jarwalhitain@gmail.com" class="focus-ring text-2xl sm:text-4xl font-bold font-mono tracking-tight text-[var(--foreground)] hover:text-[var(--primary)] transition-colors break-all">
+            jarwalhitain@gmail.com
+          </a>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button type="button" data-copy="jarwalhitain@gmail.com" data-label="Email" class="copy-btn focus-ring px-4 py-2.5 text-xs font-mono font-semibold uppercase tracking-wider border rule hover:border-[var(--foreground)] transition-colors cursor-pointer">
+              Copy Email
+            </button>
+            <button type="button" data-copy="+91 8920318965" data-label="Phone number" class="copy-btn focus-ring px-4 py-2.5 text-xs font-mono font-semibold uppercase tracking-wider border rule hover:border-[var(--foreground)] transition-colors cursor-pointer">
+              Copy +91 8920318965
+            </button>
+            <button id="toggle-brief-btn" type="button" aria-expanded="false" aria-controls="brief-panel" class="focus-ring px-4 py-2.5 text-xs font-mono font-semibold uppercase tracking-wider accent-fill hover:opacity-90 transition-opacity cursor-pointer">
+              Draft a Message +
+            </button>
+          </div>
+        </div>
+
+        <!-- Expandable Quick Brief Composer -->
+        <div id="brief-panel" class="hidden border rule bg-[var(--card)] p-6 sm:p-8">
+          <form id="brief-form" class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="b-name" class="block text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)] mb-2">Your Name</label>
+              <input id="b-name" type="text" required placeholder="e.g. Priya Verma"
+                class="focus-ring w-full px-3.5 py-2.5 text-sm bg-[var(--background)] border rule text-[var(--foreground)]" />
+            </div>
+            <div>
+              <label for="b-topic" class="block text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)] mb-2">Project / Role</label>
+              <select id="b-topic" class="focus-ring w-full px-3.5 py-2.5 text-sm bg-[var(--background)] border rule text-[var(--foreground)]">
+                <option value="SEO &amp; Organic Growth">SEO &amp; Organic Growth</option>
+                <option value="Digital Marketing Role">Digital Marketing Role</option>
+                <option value="WordPress / Shopify Website">WordPress / Shopify Website</option>
+                <option value="Google / Meta Ads">Google / Meta Ads</option>
+                <option value="E-Commerce Management">E-Commerce Management</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="b-msg" class="block text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)] mb-2">Brief</label>
+              <textarea id="b-msg" rows="3" required placeholder="Website URL, target goals, or role details..."
+                class="focus-ring w-full px-3.5 py-2.5 text-sm bg-[var(--background)] border rule text-[var(--foreground)]"></textarea>
+            </div>
+            <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
+              <button type="submit" class="focus-ring px-5 py-2.5 text-xs font-mono font-semibold uppercase tracking-wider inverted-band hover:opacity-90 transition-opacity cursor-pointer">
+                Open Email Draft &#8599;
+              </button>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">Opens mail app pre-addressed to jarwalhitain@gmail.com</span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Bottom Contact Directory -->
+        <div class="grid sm:grid-cols-3 gap-6 text-sm pt-2">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Phone</p>
+            <a href="tel:+918920318965" class="focus-ring mt-1 inline-block font-mono font-semibold hover:underline underline-offset-4">+91 8920318965</a>
+          </div>
+          <div>
+            <p class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">LinkedIn</p>
+            <a href="https://linkedin.com/in/hitain-jarwal" target="_blank" rel="noopener noreferrer" class="focus-ring mt-1 inline-block font-mono font-semibold hover:underline underline-offset-4">linkedin.com/in/hitain-jarwal &#8599;</a>
+          </div>
+          <div>
+            <p class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Location</p>
+            <p class="mt-1 font-semibold">Mangolpuri, Delhi - 83</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t rule">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono text-[var(--muted-foreground)]">
+      <span>&copy; <span id="yr">2026</span> HITAIN — DIGITAL MARKETING EXECUTIVE</span>
+      <a href="#top" class="hover:text-[var(--foreground)] transition-colors">BACK TO TOP &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite" class="toast fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 inverted-band text-xs font-mono uppercase tracking-wider shadow-xl">
+    Copied
+  </div>
+
+  <script>
+    (function () {
+      document.getElementById("yr").textContent = String(new Date().getFullYear());
+
+      // Spotlight Data (Hero Interactive Preview)
+      const spotlights = [
+        {
+          key: "badavakeel",
+          tab: "badavakeel.com",
+          domain: "badavakeel.com",
+          url: "https://badavakeel.com/",
+          sector: "Legal Services Platform · India",
+          headline: "Connecting clients with verified Supreme Court & High Court advocates.",
+          tags: ["Featured Project", "Legal SEO", "Consultation Leads"],
+          detail: "Online legal consultation platform covering family, criminal, and property matters across India."
+        },
+        {
+          key: "vpnblade",
+          tab: "vpnblade.net",
+          domain: "www.vpnblade.net",
+          url: "https://www.vpnblade.net/",
+          sector: "Cybersecurity & VPN Comparisons · WordPress",
+          headline: "VPN deals, coupon comparison, privacy guides & buying tools.",
+          tags: ["Featured Project", "WordPress", "Privacy & VPN"],
+          detail: "Content-driven WordPress site featuring dated VPN coupon listings, renewal comparisons, privacy blog, and a VPN cost calculator."
+        },
+        {
+          key: "jaibros",
+          tab: "jaibros.com",
+          domain: "www.jaibros.com",
+          url: "https://www.jaibros.com/",
+          sector: "CNC Machine Tools Store · Hover Business",
+          headline: "+80% search engine ranking improvement through on-page SEO.",
+          tags: ["+80% Rankings", "On-Page SEO", "Shopify E-Commerce"],
+          detail: "Online CNC machine tools, carbide inserts, hand tools, and power tools store — restructured site architecture, meta tags, and content during 2024–2025."
+        },
+        {
+          key: "maxxron",
+          tab: "maxxronoils.in",
+          domain: "maxxronoils.in",
+          url: "https://maxxronoils.in/",
+          sector: "Deep Oil Corporation Ltd. · 2026",
+          headline: "Keyword optimization paired with WhatsApp marketing & TeleCRM.",
+          tags: ["SEO Optimizer", "WhatsApp", "TeleCRM"],
+          detail: "Coordinated search optimization, social media management, and CRM-backed lead workflows."
+        },
+        {
+          key: "satyawati",
+          tab: "satyawatifoods.com",
+          domain: "satyawatifoods.com",
+          url: "https://satyawatifoods.com/",
+          sector: "Wello Retail Pvt. Ltd. · Present",
+          headline: "Website & digital growth project under Wello Retail Pvt. Ltd.",
+          tags: ["Wello Retail", "Website Dev", "SEO & Ads"],
+          detail: "Active digital marketing and website project combining SEO, Google & Meta Ads, WhatsApp marketing, social content, and creative production."
+        }
+      ];
+
+      let activeSpot = spotlights[0].key;
+      const spotTabsEl = document.getElementById("spotlight-tabs");
+      const spotBodyEl = document.getElementById("spotlight-body");
+
+      function renderSpotlight() {
+        spotTabsEl.innerHTML = spotlights.map((s) => `
+          <button type="button" role="tab" data-spot="${s.key}" aria-selected="${s.key === activeSpot}"
+            class="site-tab focus-ring whitespace-nowrap px-4 py-2.5 text-xs font-mono border-r rule text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+            ${s.tab}
+          </button>
+        `).join("");
+
+        spotTabsEl.querySelectorAll(".site-tab").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeSpot = btn.dataset.spot;
+            renderSpotlight();
+          });
+        });
+
+        const cur = spotlights.find((s) => s.key === activeSpot);
+        spotBodyEl.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 text-xs font-mono text-[var(--muted-foreground)]">
+              <span class="truncate">${cur.sector}</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold leading-snug text-[var(--foreground)]">
+              ${cur.headline}
+            </h2>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+              ${cur.detail}
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            ${cur.tags.map((t) => `<span class="px-2.5 py-1 text-xs font-mono border rule ghost-tint text-[var(--foreground)]">${t}</span>`).join("")}
+          </div>
+
+          <div class="pt-5 border-t rule-soft flex items-center justify-between gap-3">
+            <span class="text-xs font-mono text-[var(--muted-foreground)] truncate">${cur.domain}</span>
+            <a href="${cur.url}" target="_blank" rel="noopener noreferrer"
+              class="focus-ring inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-[var(--link)] hover:underline underline-offset-4 shrink-0">
+              Visit Site &#8599;
+            </a>
+          </div>
+        `;
+      }
+
+      // 01 / Work Index Data
+      const projects = [
+        {
+          num: "01",
+          id: "badavakeel",
+          title: "Bada Vakeel",
+          domain: "badavakeel.com",
+          url: "https://badavakeel.com/",
+          category: "Featured Sites",
+          badge: "Legal Platform",
+          year: "Live",
+          role: "Featured Website Project",
+          summary: "Online legal consultation platform connecting individuals across India with verified Supreme Court and High Court advocates across family, criminal, and property law.",
+          highlights: [
+            "Service-area & consultation-oriented web presence targeting legal queries across Indian cities.",
+            "Structured around high-trust advocate discovery and direct consultation inquiries.",
+            "Added to portfolio as a live featured site — click Visit Website to explore."
+          ],
+          tools: ["SEO", "On-Page Optimization", "Keyword Research", "Content Strategy"]
+        },
+        {
+          num: "02",
+          id: "vpnblade",
+          title: "VPNBlade",
+          domain: "www.vpnblade.net",
+          url: "https://www.vpnblade.net/",
+          category: "Featured Sites",
+          badge: "WordPress · Tech",
+          year: "Live",
+          role: "Featured Website Project",
+          summary: "Privacy and cybersecurity editorial site comparing VPN deals, coupon terms, renewal pricing, buying guides, and practical tools such as a VPN cost calculator.",
+          highlights: [
+            "WordPress-powered comparison hub with dedicated coupon, guide, news, and tool sections.",
+            "Built for high-intent commercial search around VPN deals, devices, and online privacy.",
+            "Added to portfolio as a live featured site — click Visit Website to explore."
+          ],
+          tools: ["WordPress", "SEO", "Content Strategy", "Affiliate & Comparison SEO"]
+        },
+        {
+          num: "03",
+          id: "jaibros",
+          title: "Jaibros.com",
+          domain: "www.jaibros.com",
+          url: "https://www.jaibros.com/",
+          category: "SEO Growth",
+          badge: "+80% Rankings",
+          year: "2024–25",
+          role: "On-Page SEO · Hover Business Pvt. Ltd.",
+          summary: "Online e-commerce store for CNC machine tools, carbide inserts, hand tools, and power tools. Executed comprehensive on-page optimization covering site structure, meta tags, and content improvements.",
+          highlights: [
+            "Audited and streamlined Shopify collection/product hierarchy and internal page organization.",
+            "Rewrote meta titles, meta descriptions, and on-page content around target tool queries.",
+            "Reported 80% improvement in search engine rankings and greater organic visibility."
+          ],
+          tools: ["On-Page SEO", "Shopify", "Google Search Console", "Ahrefs / SEMrush / Moz", "Screaming Frog"]
+        },
+        {
+          num: "04",
+          id: "maxxronoils",
+          title: "Maxxron Oils",
+          domain: "maxxronoils.in",
+          url: "https://maxxronoils.in/",
+          category: "Full-Stack",
+          badge: "SEO + TeleCRM",
+          year: "2026",
+          role: "Digital Marketing Executive · Deep Oil Corp. Ltd.",
+          summary: "Multi-channel execution blending keyword optimization, WhatsApp marketing, social media management, and TeleCRM lead workflows.",
+          highlights: [
+            "Improved search visibility for targeted keywords through systematic SEO.",
+            "Coordinated WhatsApp marketing and social media campaigns alongside SEO.",
+            "Streamlined customer engagement and lead tracking using TeleCRM."
+          ],
+          tools: ["SEO", "WhatsApp Marketing", "Social Media", "TeleCRM"]
+        },
+        {
+          num: "05",
+          id: "wello-retail",
+          title: "Wello Retail — Satyawati Foods",
+          domain: "satyawatifoods.com",
+          url: "https://satyawatifoods.com/",
+          category: "Full-Stack",
+          badge: "End-to-End",
+          year: "Present",
+          role: "Digital Marketing Executive · Wello Retail Pvt. Ltd.",
+          summary: "Full-spectrum digital marketing for Wello Retail Pvt. Ltd. featuring satyawatifoods.com — combining website development, SEO, Google Ads, Meta Ads, WhatsApp marketing, graphic design, and video editing.",
+          highlights: [
+            "Managing website development and continuous SEO / campaign optimization for satyawatifoods.com.",
+            "Running paid acquisition across Google Ads and Meta Ads to generate quality leads.",
+            "Creating social content, graphics, and edited video creatives for brand visibility."
+          ],
+          tools: ["WordPress / Shopify", "Google Ads", "Meta Ads", "Canva", "CapCut / Filmora"]
+        }
+      ];
+
+      const filters = ["All", "Featured Sites", "SEO Growth", "Full-Stack"];
+      let activeFilter = "All";
+      let openWorkId = "badavakeel"; // First featured site open by default!
+
+      const workFiltersEl = document.getElementById("work-filters");
+      const workIndexEl = document.getElementById("work-index");
+
+      function renderWorkFilters() {
+        workFiltersEl.innerHTML = filters.map((f) => `
+          <button type="button" data-filter="${f}" aria-pressed="${f === activeFilter}"
+            class="chip-btn focus-ring whitespace-nowrap px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider border rule text-[var(--muted-foreground)] cursor-pointer">
+            ${f}
+          </button>
+        `).join("");
+
+        workFiltersEl.querySelectorAll(".chip-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeFilter = btn.dataset.filter;
+            const visible = activeFilter === "All" ? projects : projects.filter((p) => p.category === activeFilter);
+            if (!visible.some((p) => p.id === openWorkId)) openWorkId = visible[0]?.id || null;
+            renderWorkFilters();
+            renderWorkIndex();
+          });
+        });
+      }
+
+      function renderWorkIndex() {
+        const list = activeFilter === "All" ? projects : projects.filter((p) => p.category === activeFilter);
+        workIndexEl.innerHTML = list.map((p) => {
+          const isOpen = p.id === openWorkId;
+          return `
+            <div class="work-item">
+              <button type="button" data-toggle="${p.id}" aria-expanded="${isOpen}" aria-controls="panel-${p.id}"
+                class="work-row focus-ring w-full py-6 sm:py-7 px-1 sm:px-2 grid grid-cols-12 gap-3 sm:gap-6 items-center text-left cursor-pointer">
+                <span class="col-span-2 sm:col-span-1 text-xs font-mono text-[var(--muted-foreground)]">${p.num}</span>
+                <div class="col-span-8 sm:col-span-5 min-w-0">
+                  <span class="block text-xl sm:text-2xl font-bold text-[var(--foreground)] tracking-tight truncate">${p.title}</span>
+                  <span class="block text-xs font-mono text-[var(--muted-foreground)] truncate mt-0.5">${p.domain}</span>
+                </div>
+                <div class="hidden sm:flex sm:col-span-3 items-center">
+                  <span class="px-2.5 py-1 text-xs font-mono border rule ghost-tint text-[var(--foreground)]">${p.badge}</span>
+                </div>
+                <span class="hidden sm:block sm:col-span-2 text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)] text-right">${p.year}</span>
+                <span class="col-span-2 sm:col-span-1 flex justify-end text-lg font-mono text-[var(--foreground)]">
+                  <span class="work-arrow inline-block" aria-hidden="true">&rarr;</span>
+                </span>
+              </button>
+
+              <div id="panel-${p.id}" class="work-expand ${isOpen ? "is-open" : ""}">
+                <div class="work-expand-inner">
+                  <div class="pb-8 pt-2 px-1 sm:px-2 sm:pl-[8.333%] grid lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-7 space-y-4">
+                      <div class="flex flex-wrap items-center gap-3 text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">
+                        <span>${p.role}</span>
+                        <span class="sm:hidden">&middot; ${p.badge}</span>
+                      </div>
+                      <p class="text-sm sm:text-base text-[var(--foreground)] leading-relaxed">${p.summary}</p>
+                      <ul class="space-y-2 text-sm text-[var(--muted-foreground)] list-disc pl-5">
+                        ${p.highlights.map((h) => `<li>${h}</li>`).join("")}
+                      </ul>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-5 lg:border-l rule-soft lg:pl-7">
+                      <div>
+                        <p class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)] mb-2.5">Focus &amp; Tools</p>
+                        <div class="flex flex-wrap gap-2">
+                          ${p.tools.map((t) => `<span class="px-2.5 py-1 text-xs font-mono border rule bg-[var(--card)] text-[var(--foreground)]">${t}</span>`).join("")}
+                        </div>
+                      </div>
+                      ${p.url ? `
+                        <a href="${p.url}" target="_blank" rel="noopener noreferrer"
+                          class="focus-ring inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono font-semibold uppercase tracking-wider accent-fill hover:opacity-90 transition-opacity">
+                          Visit ${p.domain.startsWith("http") ? "Site" : p.title} &#8599;
+                        </a>
+                      ` : `
+                        <span class="inline-block text-xs font-mono uppercase tracking-wider text-[var(--primary)] font-semibold">Active Full-Time Role</span>
+                      `}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        workIndexEl.querySelectorAll(".work-row").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.toggle;
+            openWorkId = openWorkId === id ? null : id;
+            renderWorkIndex();
+          });
+        });
+      }
+
+      // 02 / SVG Radial Impact Gauges
+      const gauges = [
+        {
+          value: 80,
+          label: "+80%",
+          title: "Search Rankings",
+          desc: "Improvement in search engine rankings and visibility via on-page SEO on Jaibros.com."
+        },
+        {
+          value: 70,
+          label: "+70%",
+          title: "Organic Traffic",
+          desc: "Growth driven by keyword optimization for \"CNC Machine Tools\" and \"CNC Tools.\""
+        },
+        {
+          value: 15,
+          label: "+15%",
+          title: "Lead Generation",
+          desc: "Increase in leads through strategic backlink building and domain authority gains."
+        }
+      ];
+
+      const radius = 50;
+      const circumference = 2 * Math.PI * radius;
+      const gaugesGrid = document.getElementById("gauges-grid");
+      gaugesGrid.innerHTML = gauges.map((g, i) => `
+        <div class="flex flex-col sm:flex-row md:flex-col items-start gap-6">
+          <div class="relative w-32 h-32 shrink-0">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="${radius}" fill="none"
+                stroke="currentColor" stroke-opacity="0.18" stroke-width="8" />
+              <circle id="gauge-${i}" class="gauge-progress" cx="60" cy="60" r="${radius}" fill="none"
+                stroke="var(--primary)" stroke-width="8" stroke-linecap="butt"
+                stroke-dasharray="${circumference}" stroke-dashoffset="${circumference}"
+                data-target="${circumference * (1 - g.value / 100)}" />
+            </svg>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="text-2xl font-black font-mono tabular-nums">${g.label}</span>
+            </div>
+          </div>
+          <div class="space-y-2 max-w-xs">
+            <h3 class="text-xl font-bold tracking-tight">${g.title}</h3>
+            <p class="text-sm inverted-muted leading-relaxed">${g.desc}</p>
+          </div>
+        </div>
+      `).join("");
+
+      function animateGauges() {
+        document.querySelectorAll(".gauge-progress").forEach((c) => {
+          c.style.strokeDashoffset = c.dataset.target;
+        });
+      }
+
+      const impactSec = document.getElementById("impact");
+      if ("IntersectionObserver" in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              animateGauges();
+              obs.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.2 });
+        obs.observe(impactSec);
+      } else {
+        animateGauges();
+      }
+
+      // 04 / Searchable Toolkit Directory
+      const stackGroups = [
+        {
+          code: "A",
+          name: "SEO & Research",
+          items: ["Google Search Console", "Ahrefs", "SEMrush", "Moz", "Screaming Frog", "Ubersuggest", "Majestic", "On-Page SEO", "Off-Page SEO", "Technical SEO", "Keyword Research", "Link Building"]
+        },
+        {
+          code: "B",
+          name: "Web & Storefronts",
+          items: ["WordPress", "Shopify", "HTML 5"]
+        },
+        {
+          code: "C",
+          name: "Analytics & Marketplaces",
+          items: ["Google Analytics 4", "Google Tag Manager", "Google Merchant Center", "Amazon Seller", "Flipkart Seller", "TeleCRM"]
+        },
+        {
+          code: "D",
+          name: "Paid Ads & Channels",
+          items: ["Google Ads", "Meta Ads", "LinkedIn Ads", "WhatsApp Marketing", "Social Media Management"]
+        },
+        {
+          code: "E",
+          name: "Creative & AI Tools",
+          items: ["Canva", "CapCut", "Filmora", "ChatGPT", "Claude", "Pixverse", "Kling AI"]
+        }
+      ];
+
+      const stackRowsEl = document.getElementById("stack-rows");
+      const toolSearchEl = document.getElementById("tool-search");
+      const toolStatusEl = document.getElementById("tool-search-status");
+
+      function renderStack(query = "") {
+        const q = query.trim().toLowerCase();
+        let matchCount = 0;
+
+        stackRowsEl.innerHTML = stackGroups.map((grp) => `
+          <div class="grid md:grid-cols-12 gap-4 py-6 items-baseline">
+            <div class="md:col-span-4 flex items-baseline gap-3">
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">${grp.code}.</span>
+              <h3 class="text-base sm:text-lg font-bold text-[var(--foreground)]">${grp.name}</h3>
+            </div>
+            <div class="md:col-span-8 flex flex-wrap gap-2">
+              ${grp.items.map((item) => {
+                const matched = q && item.toLowerCase().includes(q);
+                const dimmed = q && !matched;
+                if (matched) matchCount++;
+                return `<span class="tool-tag px-3 py-1.5 text-xs font-mono border rule bg-[var(--card)] text-[var(--foreground)] ${matched ? "is-match" : ""} ${dimmed ? "is-dimmed" : ""}">${item}</span>`;
+              }).join("")}
+            </div>
+          </div>
+        `).join("");
+
+        toolStatusEl.textContent = q
+          ? `${matchCount} matching ${matchCount === 1 ? "skill/tool" : "skills/tools"} for "${query.trim()}"`
+          : `${stackGroups.reduce((sum, g) => sum + g.items.length, 0)} skills & platforms listed from CV`;
+      }
+
+      toolSearchEl.addEventListener("input", (e) => renderStack(e.target.value));
+
+      // Toast & Copy
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const val = btn.dataset.copy;
+          const label = btn.dataset.label || "Copied";
+          try {
+            await navigator.clipboard.writeText(val);
+          } catch {
+            const ta = document.createElement("textarea");
+            ta.value = val;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          showToast(label + " copied");
+        });
+      });
+
+      // Expandable Brief Composer
+      const toggleBriefBtn = document.getElementById("toggle-brief-btn");
+      const briefPanel = document.getElementById("brief-panel");
+      toggleBriefBtn.addEventListener("click", () => {
+        const opening = briefPanel.classList.contains("hidden");
+        briefPanel.classList.toggle("hidden", !opening);
+        toggleBriefBtn.setAttribute("aria-expanded", String(opening));
+        toggleBriefBtn.textContent = opening ? "Hide Composer −" : "Draft a Message +";
+      });
+
+      document.getElementById("brief-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("b-name").value.trim();
+        const topic = document.getElementById("b-topic").value;
+        const msg = document.getElementById("b-msg").value.trim();
+        const subject = encodeURIComponent(`[Portfolio] ${topic} — ${name}`);
+        const body = encodeURIComponent(`Hi Hitain,\n\n${msg}\n\nRegards,\n${name}`);
+        window.location.href = `mailto:jarwalhitain@gmail.com?subject=${subject}&body=${body}`;
+        showToast("Opening email draft");
+      });
+
+      // Print
+      document.getElementById("print-btn").addEventListener("click", () => window.print());
+
+      // Mobile menu
+      const mBtn = document.getElementById("mobile-toggle");
+      const mDrawer = document.getElementById("mobile-drawer");
+      const iconOpen = document.getElementById("nav-open");
+      const iconClose = document.getElementById("nav-close");
+      function closeMobile() {
+        mDrawer.classList.add("hidden");
+        mBtn.setAttribute("aria-expanded", "false");
+        iconOpen.classList.remove("hidden");
+        iconClose.classList.add("hidden");
+      }
+      mBtn.addEventListener("click", () => {
+        const opening = mDrawer.classList.contains("hidden");
+        mDrawer.classList.toggle("hidden", !opening);
+        mBtn.setAttribute("aria-expanded", String(opening));
+        iconOpen.classList.toggle("hidden", opening);
+        iconClose.classList.toggle("hidden", !opening);
+      });
+      document.querySelectorAll(".m-link").forEach((a) => a.addEventListener("click", closeMobile));
+
+      // Init
+      renderSpotlight();
+      renderWorkFilters();
+      renderWorkIndex();
+      renderStack();
+    })();
+  </script>
+</body>
+</html>
